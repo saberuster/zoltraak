@@ -5,7 +5,7 @@ description: Use when a task needs a repository-persisted execution plan for cro
 
 # ExecPlan
 
-Maintain one lightweight Markdown plan in the repository as the **single source of truth** (shared blackboard) across sessions or stateless subagents.
+Keep one lightweight Markdown plan in the repository as the task's **single source of truth** across sessions or stateless delegation.
 
 ## Boundary
 
@@ -16,7 +16,7 @@ Maintain one lightweight Markdown plan in the repository as the **single source 
 
 ## Minimal Plan Shape
 
-Keep only sections the task needs; add extra sections (migration, rollback) only when warranted.
+Keep only the sections the task needs, including migration or rollback when warranted.
 
 ```markdown
 # <Task>
@@ -39,18 +39,18 @@ Status: Draft | In Progress | Blocked | Complete
 
 ## Core Discipline
 
-1. **Verify reality before acting**: On creation or resumption, inspect current files and repo state. An approved plan is never permission to ignore current code or safety rules.
-2. **Single source of truth**: Define each constraint in one authoritative place (keep invariants in `## Hard constraints` rather than restating them across `## Goal`, `## Scope`, and `## Decisions`). When a design or constraint is overturned, edit the authoritative section in place and move the retired approach to `## Decisions` as superseded—never leave contradictory old and new specs side by side.
-3. **Close with fresh evidence**: Do not report completion from memory, stale checks, or apparent code changes. Run or verify the lightest fresh check proving the requested behavior, then write back final evidence and `## Outcome`.
+1. **Verify reality before acting.** Check current files and repo state when creating or resuming the plan. Follow safety rules even with an approved plan. Before handing off to a session without chat history, use only the plan and its links to check that the starting version, required dependencies, and confirmed authorizations are clear, then fill any gaps in the plan.
+2. **Single source of truth.** Give each constraint one authoritative section and keep invariants in `## Hard constraints`. Replace overturned designs or constraints in place and record the superseded approach in `## Decisions`.
+3. **Close with fresh evidence.** Run or verify the lightest fresh check that proves the requested behavior, then record the final evidence and update `## Outcome`.
 
 ## Multi-Agent / Stateless Delegation (when delegating)
 
-1. **Exclusive writeback**: Only the main agent edits the ExecPlan, checks `[x]`, and clears gates. Subagents return code, artifact paths, and concise evidence; they do not edit the Plan or declare overall completion.
-2. **Thin, self-contained dispatch**: Stateless delegates have no parent chat history. Pass only their non-overlapping leaf scope, excluded areas, the relevant **Hard constraints**, and exact acceptance evidence—do not paste full conversation history or unrelated prior tasks.
+1. **Exclusive writeback.** The main agent alone edits the plan, checks `[x]`, clears gates, and declares overall completion. Delegates return code, artifact paths, and concise evidence.
+2. **Thin, self-contained dispatch.** Give stateless delegates only their non-overlapping leaf scope, exclusions, relevant **Hard constraints**, and exact acceptance evidence.
 3. **Two-track gates**:
    - **Tech gates**: objective build/test/lint/diff checks verified independently by the main agent.
    - **Human gates**: visuals, UX feel, irreversible actions, or product tradeoffs—stop and ask the user before proceeding.
 4. **Independent verification & bounded rework**:
    - Require delegates to report status (`DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`) plus concrete evidence.
    - Never treat a subagent's self-report or a single passing command as final completion without main-agent review against `## Goal` and `## Hard constraints`.
-   - If the same task does not converge after 2–3 rework rounds, stop retrying blindly: reassess assumptions, update the Plan in place, or escalate to the user. When existing evidence makes a best-case bound easy to calculate, check it before retrying and stop that approach if the bound falls short of a quantitative gate.
+   - After 2–3 rework rounds without convergence, reassess assumptions, update the plan in place, or escalate to the user. Before retrying, check any best-case bound that is easy to calculate from existing evidence and stop the approach if the bound falls short of a quantitative gate.
