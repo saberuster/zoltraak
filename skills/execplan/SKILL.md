@@ -53,4 +53,4 @@ Status: Draft | In Progress | Blocked | Complete
 4. **Independent verification & bounded rework**:
    - Require delegates to report status (`DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`) plus concrete evidence.
    - Never treat a subagent's self-report or a single passing command as final completion without main-agent review against `## Goal` and `## Hard constraints`.
-   - If the same task does not converge after 2–3 rework rounds, stop retrying blindly: reassess assumptions, update the Plan in place, or escalate to the user.
+   - If the same task does not converge after 2–3 rework rounds, stop retrying blindly: reassess assumptions, update the Plan in place, or escalate to the user. When existing evidence makes a best-case bound easy to calculate, check it before retrying and stop that approach if the bound falls short of a quantitative gate.
